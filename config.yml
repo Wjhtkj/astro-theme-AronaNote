@@ -4,9 +4,9 @@
 
 # 站点基本信息
 site:
-  title: "Astro Blog"
+  title: "Endless Blog"
   description: "Welcome to my website!"
-  author: "Your Name"
+  author: "联轴器"
   avatar: "/theme/banner/avatar.webp"
   favicon: "/favicon.ico"
   faviconDark: "" # 暗色模式图标（可选）
@@ -19,8 +19,8 @@ site:
   # icp: "萌ICP备114514号"
   # 或带自定义链接：
   icp:
-    - text: "萌ICP备114514号"
-      url: "https://icp.gov.moe/"
+    - text: "萌ICP备20261978号"
+      url: "https://icp.gov.moe/?keyword=20261978"
     # 可以添加多个备案号
     # - text: "京ICP备12345678号"
     #   url: "https://beian.miit.gov.cn/"
@@ -28,9 +28,9 @@ site:
   # 使用 Font Awesome 品牌图标名称（含 fa7-brands: 前缀）
   social:
     - icon: "fa7-brands:github"
-      url: "https://github.com/withastro/astro"
+      url: "https://github.com/wjhtkj"
     - icon: "fa7-brands:twitter"
-      url: "https://twitter.com/astrodotbuild"
+      url: "https://twitter.com/wujihangtian"
     - icon: "fa7-brands:qq"
       url: "https://qq.qq.com/"
     # 其他常用图标：discord, youtube, bilibili, weixin, qq, telegram, instagram, etc.
