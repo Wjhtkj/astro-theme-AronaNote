@@ -100,9 +100,18 @@ const isDarkMode = ref(false);
 // 看板娘显示状态
 const spineVisible = ref(true);
 
+// 移动端检测（UA 判断）
+const isMobileUA = () =>
+  /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(
+    navigator.userAgent,
+  );
+
 // 检查看板娘是否显示
+// 未设置过时按设备决定：移动端默认隐藏、桌面端默认显示；用户手动设置过则尊重其选择
 const checkSpineVisible = () => {
-  const visible = localStorage.getItem("spine-enabled") !== "false";
+  const stored = localStorage.getItem("spine-enabled");
+  const visible =
+    stored === null ? !isMobileUA() : stored !== "false";
   spineVisible.value = visible;
   return visible;
 };
