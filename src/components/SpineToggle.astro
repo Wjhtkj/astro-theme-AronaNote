@@ -1,16 +1,16 @@
 ---
-// 左下角小人开关组件
+// 看板娘（左下角学生）显示开关组件
 ---
 
 <div class="toggle-row">
-  <span class="label" id="spine-toggle-label">学生</span>
+  <span class="label" id="spine-toggle-label">看板娘</span>
   <label class="switch">
     <input
       type="checkbox"
       id="spine-toggle"
       role="switch"
       aria-labelledby="spine-toggle-label"
-      aria-label="学生开关"
+      aria-label="看板娘开关"
       checked
     />
     <span class="slider" aria-hidden="true"></span>
@@ -22,8 +22,12 @@
     const toggle = document.getElementById("spine-toggle") as HTMLInputElement;
     if (!toggle) return;
 
-    // 读取保存的状态（默认开启）
-    const isEnabled = localStorage.getItem("spine-enabled") !== "false";
+    // 未设置过时按设备决定：移动端默认隐藏、桌面端默认显示；用户手动设置过则尊重其选择
+    const isMobileUA = /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(
+      navigator.userAgent,
+    );
+    const stored = localStorage.getItem("spine-enabled");
+    const isEnabled = stored === null ? !isMobileUA : stored !== "false";
     toggle.checked = isEnabled;
     toggle.setAttribute("aria-checked", String(isEnabled));
 
