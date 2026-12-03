@@ -457,3 +457,13 @@ html[theme="dark"] .expressive-code figure.frame .copy button:hover {
     width: calc(100% - 24px);
   }
 }
+
+/* ===== 超宽屏适配 =====
+   容器默认封顶 1200px，2560/3440 宽屏下正文两侧各留 600px+ 空白、
+   看板娘贴左边缘离版心很远。2000px 以上适度放宽到 1440px，
+   既利用宽屏又保持舒适行宽（正文另有阅读宽度约束，不随之无限拉长）。 */
+@media (min-width: 2000px) {
+  .container {
+    max-width: 1440px;
+  }
+}
