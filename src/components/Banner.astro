@@ -76,13 +76,21 @@ const { coverImage, isPost = false } = Astro.props;
       this.ctx.lineWidth = width || 1;
       F = F || this.F;
       noise = noise * this.MAX || this.noise;
-      for (let i = -this.K; i <= this.K; i += 0.01) {
+      /* 超宽屏波形密度恒定：原先 i 固定 [-K,K]、x 铺满全宽，
+         3440px 下同一波形被横向拉宽近 3 倍、周期平缓失真。
+         改为以 1200px 为基准半宽，i 范围随宽度线性增大，
+         使每个波形的像素宽度恒定；包络改用归一化 t∈[-1,1]，
+         保持中间鼓包形状不随宽度重复。 */
+      const baseHalf = 1200 * this.devicePixelRatio;
+      const iSpan = this.K * Math.max(1, this.width / (2 * baseHalf));
+      for (let i = -iSpan; i <= iSpan; i += 0.01) {
         i = parseFloat(i.toFixed(2));
-        const x = this.width * ((i + this.K) / (this.K * 2));
+        const x = this.width * ((i + iSpan) / (iSpan * 2));
+        const t = i / iSpan; // 归一化位置，用于包络
         const y =
           this.height / 2 +
           noise *
-            Math.pow(Math.sin(i * 10 * attenuation), 1) *
+            Math.pow(Math.sin(t * 10 * attenuation), 1) *
             Math.sin(F * i - this.phase);
         this.ctx.lineTo(x, y);
       }
