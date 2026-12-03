@@ -106,6 +106,9 @@ const menuList = NAV_ITEMS;
       -ms-overflow-style: none;
       margin: 0 24px;
       padding: 0;
+      /* 占满 logo 与汉堡之间的空间，让菜单在导航条里居中分布；
+         超宽屏下原先菜单项靠左挤在一起、右侧到汉堡一大片空白。 */
+      flex: 1;
 
       &::-webkit-scrollbar {
         display: none;
@@ -115,7 +118,7 @@ const menuList = NAV_ITEMS;
         width: 100%;
         display: flex;
         align-items: center;
-        justify-content: flex-start;
+        justify-content: center;
         padding-left: 0;
         margin: 0;
         list-style: none;
