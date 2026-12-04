@@ -144,16 +144,17 @@ import { FEATURE_SEARCH, FEATURE_THEME_TOGGLE, FEATURE_MUSIC } from "../consts";
     }
   }
 
+  // 统一 opacity / transform / 阴影的时长与缓动，避免淡入已完成面板仍在滑动的“卡顿/拖影”感
   .dropdown-menu[showmenu="true"] {
     opacity: 1;
     transform: translateY(15px);
     .menu-content {
       box-shadow: 0px 0px 8px rgb(var(--blue-shadow-color), 0.8);
-      transition: box-shadow 0.3s;
+      transition: box-shadow 0.28s cubic-bezier(0.2, 0.8, 0.2, 1);
     }
     transition:
-      opacity 0.1s ease-in-out,
-      transform 0.8s cubic-bezier(0.2, 0.8, 0.2, 1);
+      opacity 0.28s cubic-bezier(0.2, 0.8, 0.2, 1),
+      transform 0.28s cubic-bezier(0.2, 0.8, 0.2, 1);
   }
 
   .dropdown-menu[showmenu="false"] {
@@ -161,11 +162,11 @@ import { FEATURE_SEARCH, FEATURE_THEME_TOGGLE, FEATURE_MUSIC } from "../consts";
     transform: translateY(2px);
     .menu-content {
       box-shadow: none;
-      transition: box-shadow 0.3s;
+      transition: box-shadow 0.28s cubic-bezier(0.2, 0.8, 0.2, 1);
     }
     transition:
-      opacity 0.2s ease-in-out,
-      transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
+      opacity 0.28s cubic-bezier(0.2, 0.8, 0.2, 1),
+      transform 0.28s cubic-bezier(0.2, 0.8, 0.2, 1);
     pointer-events: none;
   }
 
